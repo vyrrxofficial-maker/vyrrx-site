@@ -1,0 +1,532 @@
+/* ===== КИБЕРПАНК АНИМАЦИИ И ГЛИТЧ-ЭФФЕКТЫ ===== */
+
+/* Глитч-эффект для текста */
+@keyframes textGlitch {
+    0% {
+        transform: translate(0);
+    }
+    20% {
+        transform: translate(-2px, 2px);
+        text-shadow: 2px 0 var(--neon-pink), -2px 0 var(--neon-blue);
+    }
+    40% {
+        transform: translate(2px, -2px);
+        text-shadow: -2px 0 var(--neon-pink), 2px 0 var(--neon-blue);
+    }
+    60% {
+        transform: translate(-2px, 2px);
+        text-shadow: 2px 0 var(--neon-blue), -2px 0 var(--neon-pink);
+    }
+    80% {
+        transform: translate(2px, -2px);
+        text-shadow: -2px 0 var(--neon-blue), 2px 0 var(--neon-pink);
+    }
+    100% {
+        transform: translate(0);
+        text-shadow: none;
+    }
+}
+
+/* Сканирующая линия */
+@keyframes scanLine {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Мерцание неона */
+@keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 
+            0 0 5px currentColor,
+            0 0 10px currentColor,
+            0 0 15px currentColor,
+            0 0 20px currentColor;
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+        opacity: 0.8;
+    }
+}
+
+/* Пульсация данных */
+@keyframes dataPulse {
+    0% {
+        box-shadow: 
+            0 0 5px var(--neon-blue),
+            0 0 10px var(--neon-blue),
+            0 0 15px var(--neon-blue);
+    }
+    50% {
+        box-shadow: 
+            0 0 10px var(--neon-purple),
+            0 0 20px var(--neon-purple),
+            0 0 30px var(--neon-purple);
+    }
+    100% {
+        box-shadow: 
+            0 0 5px var(--neon-blue),
+            0 0 10px var(--neon-blue),
+            0 0 15px var(--neon-blue);
+    }
+}
+
+/* Эффект загрузки матрицы */
+@keyframes matrixRain {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 0 100vh;
+    }
+}
+
+/* Дрожание глитча */
+@keyframes glitchShake {
+    0% {
+        transform: translate(0);
+    }
+    20% {
+        transform: translate(-2px, 1px);
+    }
+    40% {
+        transform: translate(-1px, -1px);
+    }
+    60% {
+        transform: translate(2px, 1px);
+    }
+    80% {
+        transform: translate(1px, -1px);
+    }
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* Вспышка энергии */
+@keyframes energyFlash {
+    0% {
+        background: transparent;
+        box-shadow: none;
+    }
+    50% {
+        background: rgba(168, 0, 255, 0.2);
+        box-shadow: 0 0 20px rgba(168, 0, 255, 0.5);
+    }
+    100% {
+        background: transparent;
+        box-shadow: none;
+    }
+}
+
+/* Вращение шестеренок */
+@keyframes gearRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Волна distortion */
+@keyframes distortionWave {
+    0% {
+        transform: scaleY(1);
+        filter: hue-rotate(0deg);
+    }
+    25% {
+        transform: scaleY(0.95);
+        filter: hue-rotate(90deg);
+    }
+    50% {
+        transform: scaleY(1.05);
+        filter: hue-rotate(180deg);
+    }
+    75% {
+        transform: scaleY(0.98);
+        filter: hue-rotate(270deg);
+    }
+    100% {
+        transform: scaleY(1);
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* ===== ПРИМЕНЕНИЕ АНИМАЦИЙ ===== */
+
+/* Сканирующая линия на фоне */
+.scan-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--neon-blue), 
+        var(--neon-purple), 
+        var(--neon-pink), 
+        transparent);
+    z-index: 9999;
+    pointer-events: none;
+    animation: scanLine 3s linear infinite;
+    opacity: 0;
+}
+
+/* Матричный дождь на фоне */
+.matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
+        repeating-linear-gradient(0deg, 
+            transparent, 
+            transparent 2px, 
+            rgba(0, 255, 65, 0.05) 2px, 
+            rgba(0, 255, 65, 0.05) 4px);
+    z-index: -2;
+    pointer-events: none;
+    animation: matrixRain 20s linear infinite;
+}
+
+/* Глитч-эффект для заголовков */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    color: var(--neon-pink);
+    animation: textGlitch 0.3s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+
+.glitch-text::after {
+    color: var(--neon-blue);
+    animation: textGlitch 0.3s infinite reverse;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+/* Мерцающий неон */
+.neon-flicker {
+    animation: neonFlicker 2s infinite alternate;
+}
+
+/* Пульсирующие элементы */
+.data-pulse {
+    animation: dataPulse 2s ease-in-out infinite;
+}
+
+/* Дрожащие элементы */
+.glitch-shake {
+    animation: glitchShake 0.5s ease-in-out infinite;
+}
+
+/* Вспышка при наведении */
+.energy-flash:hover {
+    animation: energyFlash 0.3s ease-in-out;
+}
+
+/* Вращающиеся иконки */
+.gear-rotate {
+    animation: gearRotate 4s linear infinite;
+}
+
+/* Волна distortion */
+.distortion-wave {
+    animation: distortionWave 3s ease-in-out infinite;
+}
+
+/* Эффект цифрового шума */
+.digital-noise::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(0deg, 
+            rgba(0, 0, 0, 0.15) 0px, 
+            rgba(0, 0, 0, 0.15) 1px, 
+            transparent 1px, 
+            transparent 2px);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.3;
+    animation: glitchShake 0.1s infinite;
+}
+
+/* Анимированный градиент */
+.cyber-gradient {
+    background: linear-gradient(
+        45deg,
+        var(--neon-purple),
+        var(--neon-pink),
+        var(--neon-blue),
+        var(--matrix-green)
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Эффект типинга для текста */
+@keyframes typeWriter {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.type-writer {
+    overflow: hidden;
+    border-right: 2px solid var(--neon-purple);
+    white-space: nowrap;
+    animation: typeWriter 3s steps(40, end), blinkCursor 0.75s step-end infinite;
+}
+
+@keyframes blinkCursor {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: var(--neon-purple);
+    }
+}
+
+/* Эффект загрузки */
+.loading-bars {
+    display: flex;
+    gap: 2px;
+    height: 20px;
+}
+
+.loading-bar {
+    width: 4px;
+    background: var(--neon-purple);
+    animation: loadingWave 1.5s ease-in-out infinite;
+}
+
+.loading-bar:nth-child(2) { animation-delay: 0.1s; }
+.loading-bar:nth-child(3) { animation-delay: 0.2s; }
+.loading-bar:nth-child(4) { animation-delay: 0.3s; }
+.loading-bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes loadingWave {
+    0%, 100% {
+        transform: scaleY(0.3);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+/* ===== ОБНОВЛЕННЫЕ СТИЛИ С АНИМАЦИЯМИ ===== */
+
+/* Главный заголовок с глитч-эффектом */
+.hero-content h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--neon-purple);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(168, 0, 255, 0.7);
+    animation: neonFlicker 3s infinite alternate;
+}
+
+/* Подзаголовок с эффектом типинга */
+.hero-content .subtitle {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: var(--neon-blue);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 5px rgba(0, 238, 255, 0.5);
+    animation: neonFlicker 2s infinite alternate 1s;
+}
+
+/* Карточки с пульсацией */
+.letter-card, .media-card, .project-card, .game-item {
+    animation: dataPulse 4s infinite;
+}
+
+.letter-card:hover, .media-card:hover, .project-card:hover, .game-item:hover {
+    animation: energyFlash 0.5s ease-in-out, dataPulse 2s infinite;
+}
+
+/* Кнопки с неоновым мерцанием */
+.cta-btn, .social-btn {
+    animation: neonFlicker 4s infinite alternate;
+}
+
+.cta-btn:hover, .social-btn:hover {
+    animation: energyFlash 0.3s ease-in-out, neonFlicker 1s infinite alternate;
+}
+
+/* Навигация с глитч-эффектом */
+.nav-menu a:hover {
+    animation: textGlitch 0.3s ease-in-out;
+}
+
+/* Иконки с вращением */
+.project-icon, .vox-feature-icon, .category-icon {
+    animation: gearRotate 8s linear infinite;
+}
+
+.project-card:hover .project-icon,
+.vox-feature:hover .vox-feature-icon,
+.games-category:hover .category-icon {
+    animation: gearRotate 2s linear infinite;
+}
+
+/* Прогресс-бар музыкального плеера */
+.progress-bar {
+    animation: dataPulse 2s infinite;
+}
+
+/* Секции с distortion эффектом */
+.section {
+    position: relative;
+}
+
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+        transparent 0%, 
+        rgba(168, 0, 255, 0.05) 50%, 
+        transparent 100%);
+    pointer-events: none;
+    z-index: -1;
+    animation: distortionWave 6s ease-in-out infinite;
+}
+
+/* Футер с цифровым шумом */
+.footer {
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(90deg, 
+            transparent 0px, 
+            transparent 1px, 
+            rgba(0, 238, 255, 0.03) 1px, 
+            rgba(0, 238, 255, 0.03) 2px);
+    pointer-events: none;
+    z-index: 1;
+    animation: matrixRain 10s linear infinite;
+}
+.project-story {
+    text-align: left;
+    margin: 1rem 0;
+}
+
+.project-story p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.project-card {
+    background: rgba(42, 42, 42, 0.6);
+    border: 1px solid var(--cyber-gray);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    border-color: var(--neon-purple);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(168, 0, 255, 0.2);
+}
+.game-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.game-card:hover .game-logo {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(168, 0, 255, 0.5));
+}
+
+.game-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}.game-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.game-card:hover .game-logo {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(168, 0, 255, 0.5));
+}
+
+.game-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
